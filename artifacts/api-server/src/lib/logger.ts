@@ -1,6 +1,8 @@
 import pino from "pino";
 
-const isProduction = process.env.NODE_ENV === "production";
+const isCloudflareWorker =
+  (globalThis as typeof globalThis & { __CLOUDFLARE_WORKER__?: boolean }).__CLOUDFLARE_WORKER__ === true;
+const isProduction = process.env.NODE_ENV === "production" || isCloudflareWorker;
 
 export const logger = pino({
   level: process.env.LOG_LEVEL ?? "info",

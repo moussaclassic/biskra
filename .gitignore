@@ -49,6 +49,7 @@ Thumbs.db
 .local/
 .agents/
 artifacts/api-server/uploads/
+artifacts/api-server/.wrangler/
 
 # Sensitive credentials — never commit
 attached_assets/*.json

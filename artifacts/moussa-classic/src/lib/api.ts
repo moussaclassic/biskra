@@ -235,13 +235,13 @@ export async function placeOrder(orderData: {
   commune: string;
   items: Array<{ product_id: string; name: string; price: string; size: string; color?: string; qty: number }>;
   total: number;
-}): Promise<{ orderNumber: string }> {
+}): Promise<{ orderNumber: string; notificationSent?: boolean }> {
   if (IS_STATIC_STORE) {
     const stamp = Date.now().toString(36).toUpperCase();
     const suffix = Math.random().toString(36).slice(2, 6).toUpperCase();
     return { orderNumber: `MC-${stamp}-${suffix}` };
   }
-  const result = await publicRequest<{ orderNumber: string }>("/orders", {
+  const result = await publicRequest<{ orderNumber: string; notificationSent?: boolean }>("/orders", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(orderData),

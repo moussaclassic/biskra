@@ -37,8 +37,19 @@ router.post("/orders", async (req, res) => {
       `━━━━━━━━━━━━━━━\n` +
       `💰 <b>المجموع:</b> ${escapeHtml(order.total)} دج`;
 
-    sendTelegramMessage(message).catch(err => req.log.warn(err, "telegram order notification failed"));
-    return res.status(201).json({ success: true, orderId: order.id, orderNumber: order.order_number });
+    let notificationSent = true;
+    try {
+      await sendTelegramMessage(message);
+    } catch (err) {
+      notificationSent = false;
+      req.log.error(err, "telegram order notification failed");
+    }
+    return res.status(201).json({
+      success: true,
+      orderId: order.id,
+      orderNumber: order.order_number,
+      notificationSent,
+    });
   } catch (err) {
     req.log.error(err, "create order error");
     const status = err instanceof StoreInputError ? 400 : 503;

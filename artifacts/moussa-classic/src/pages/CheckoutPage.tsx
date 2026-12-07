@@ -23,6 +23,7 @@ export default function CheckoutPage() {
   const { settings } = useCatalogSettings();
   const { items, total, clearCart } = useCart();
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
+  const [notificationSent, setNotificationSent] = useState(true);
   const [loading, setLoading] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [orderMessage, setOrderMessage] = useState('');
@@ -89,6 +90,7 @@ export default function CheckoutPage() {
         }));
       }
       if (!IS_STATIC_STORE) clearCart();
+      setNotificationSent(result.notificationSent !== false);
       setOrderNumber(result.orderNumber);
     } catch (cause) {
       setSubmitError(cause instanceof Error ? cause.message : t.orderError);
@@ -136,6 +138,7 @@ export default function CheckoutPage() {
         <h1 className="font-serif text-4xl font-light text-warm-black mb-4">{t.orderConfirmed}</h1>
         <p className="text-warm-gray text-sm mb-2 max-w-sm">{t.orderThanks}</p>
         <p className="text-xs text-warm-gray mb-10 tracking-widest uppercase">{t.orderNumber} <span dir="ltr">{orderNumber}</span></p>
+        {!notificationSent && <p role="alert" className="mb-8 max-w-md text-sm text-red-700">{t.orderNotificationFailed}</p>}
         <Link href="/shop" className="btn-primary inline-block">{t.continueShopping}</Link>
       </div>
     );

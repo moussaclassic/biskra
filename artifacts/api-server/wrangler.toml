@@ -1,0 +1,11 @@
+name = "moussa-classic-api"
+main = "src/cloudflare-worker.ts"
+compatibility_date = "2026-12-07"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[vars]
+NODE_ENV = "production"
+
+[observability]
+enabled = true
