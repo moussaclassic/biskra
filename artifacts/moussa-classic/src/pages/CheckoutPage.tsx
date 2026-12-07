@@ -88,7 +88,7 @@ export default function CheckoutPage() {
           currency: t.priceCurrency,
         }));
       }
-      clearCart();
+      if (!IS_STATIC_STORE) clearCart();
       setOrderNumber(result.orderNumber);
     } catch (cause) {
       setSubmitError(cause instanceof Error ? cause.message : t.orderError);
@@ -118,6 +118,7 @@ export default function CheckoutPage() {
           <a href={whatsappOrderUrl(orderMessage)} target="_blank" rel="noopener noreferrer" className="btn-primary inline-block">{t.sendViaWhatsApp}</a>
           <a href={telegramOrderUrl(orderMessage)} target="_blank" rel="noopener noreferrer" className="inline-block border border-beige py-4 text-xs font-semibold tracking-[0.2em] text-warm-black hover:border-[#c7a36b] transition-colors">{t.sendViaTelegram}</a>
           <button type="button" onClick={copyOrder} className="py-3 text-xs tracking-[0.2em] text-warm-gray underline underline-offset-4">{copied ? t.orderCopied : t.copyOrder}</button>
+          <Link href="/shop" onClick={() => clearCart()} className="py-3 text-xs tracking-[0.2em] text-warm-gray uppercase">{t.finishOrder}</Link>
         </div>
         <Link href="/shop" className="mt-8 text-xs tracking-[0.2em] text-warm-gray uppercase">{t.continueShopping}</Link>
       </div>

@@ -52,5 +52,5 @@ export function whatsappOrderUrl(message: string): string {
 }
 
 export function telegramOrderUrl(message: string): string {
-  return `https://t.me/share/url?url=${encodeURIComponent("https://t.me/+" + STORE_WHATSAPP_NUMBER)}&text=${encodeURIComponent(message)}`;
+  return `https://t.me/share/url?text=${encodeURIComponent(message)}`;
 }
