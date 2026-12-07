@@ -1,0 +1,2 @@
+artifacts/moussa-classic/public/brand/moussa-intro.mp4 filter=lfs diff=lfs merge=lfs -text
+artifacts/mockup-sandbox/public/images/reference-homepage.png filter=lfs diff=lfs merge=lfs -text

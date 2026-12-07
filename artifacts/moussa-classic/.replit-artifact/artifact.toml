@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Moussa Classic"
+version = "1.0.0"
+id = "artifacts/rym-shoes"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 26157
+
+[services.development]
+run = "pnpm --filter @workspace/moussa-classic run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/moussa-classic", "run", "build" ]
+publicDir = "artifacts/moussa-classic/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26157"
+BASE_PATH = "/"

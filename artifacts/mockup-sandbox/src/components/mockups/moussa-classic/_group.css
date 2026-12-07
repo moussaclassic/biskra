@@ -1,0 +1,14 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --rym-cream: #f5f0e8;
+  --rym-beige: #e8dcc8;
+  --rym-green: #2c3e35;
+  --rym-black: #1c1c1c;
+  --rym-gray: #6b6560;
+  font-family: "Montserrat", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; }

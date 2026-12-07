@@ -1,0 +1,77 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Montserrat:wght@400;500;600;700&display=swap");
+
+:root {
+  --mc-black: #100e0b;
+  --mc-gold: #c7a36b;
+  --mc-cream: #eee5d6;
+  --mc-muted: #b7aa95;
+  --mc-border: rgba(199, 163, 107, 0.36);
+  --font-display: "Cinzel", Georgia, serif;
+  --font-body: "Montserrat", system-ui, sans-serif;
+  --font-italic: "Cormorant Garamond", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--mc-black);
+  color: var(--mc-cream);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.mc-footer {
+  width: 100%;
+  background: #0c0b0a;
+  border-top: 1px solid var(--mc-border);
+}
+.mc-footer-main {
+  max-width: 1440px;
+  margin: auto;
+  padding: 27px clamp(24px, 5vw, 70px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+.mc-footer .mc-logo { display: block; width: 145px; height: auto; }
+.mc-footer nav { display: flex; gap: clamp(14px, 2.5vw, 34px); }
+.mc-footer nav a {
+  color: #e4d6bf;
+  text-decoration: none;
+  font-size: 8px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  transition: color .2s ease;
+}
+.mc-footer nav a:hover { color: var(--mc-gold); }
+.mc-social { display: flex; gap: 10px; color: var(--mc-gold); }
+.mc-social a {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--mc-border);
+  color: inherit;
+  text-decoration: none;
+  font: 500 12px var(--font-display);
+}
+.mc-footer-bottom {
+  padding: 14px clamp(24px, 5vw, 70px);
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  border-top: 1px solid rgba(199, 163, 107, .14);
+  color: #938773;
+  font: 400 10px var(--font-body);
+}
+.mc-footer-bottom em { color: var(--mc-gold); font-size: 15px; }
+@media (max-width: 640px) {
+  .mc-footer-main {
+    flex-direction: column;
+    justify-content: center;
+    padding: 26px 18px;
+  }
+  .mc-footer nav { flex-wrap: wrap; justify-content: center; }
+  .mc-footer-bottom { flex-direction: column; align-items: center; text-align: center; }
+}

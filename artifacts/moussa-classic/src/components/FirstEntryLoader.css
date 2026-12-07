@@ -1,0 +1,35 @@
+/* Small component-scoped refinements for the organized campaign-loader layout. */
+.mc-loader,
+.mc-loader__tagline,
+.mc-loader__hud,
+.mc-loader__percent {
+  font-family: var(--font-loader);
+}
+
+.mc-loader__frame rect {
+  stroke-width: 2;
+}
+
+.mc-loader__hud {
+  letter-spacing: .34em;
+}
+
+.mc-loader__percent {
+  font-variant-numeric: tabular-nums;
+}
+
+.mc-loader__progress span {
+  transition: transform .18s linear;
+}
+
+@media (max-width: 560px) {
+  .mc-loader__hud {
+    letter-spacing: .14em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-loader__progress span {
+    transition-duration: .01ms;
+  }
+}
