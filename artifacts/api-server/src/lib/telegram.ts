@@ -1,17 +1,9 @@
-const BOT_TOKEN = "XXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
-const CHAT_ID   = "XXXXXXX";
-
 export async function sendTelegramMessage(text: string): Promise<void> {
   const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
   const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
-  const inlinePlaceholdersRemain = /^X+$/.test(BOT_TOKEN) && /^X+$/.test(CHAT_ID);
 
   if (!token || !chatId) {
-    throw new Error(
-      inlinePlaceholdersRemain
-        ? "Telegram credentials are not configured on the API host; source values are placeholders."
-        : "Set Telegram credentials in the API host environment.",
-    );
+    throw new Error("Telegram credentials are not configured on the API host.");
   }
 
   const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
