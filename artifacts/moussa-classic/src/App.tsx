@@ -11,6 +11,8 @@ import AdminLoginPage from "@/pages/admin/AdminLoginPage";
 import AdminDashboardPage from "@/pages/admin/AdminDashboardPage";
 import NewProductPage from "@/pages/admin/NewProductPage";
 import EditProductPage from "@/pages/admin/EditProductPage";
+import StaticAdminNotice from "@/pages/admin/StaticAdminNotice";
+import { IS_STATIC_STORE } from "@/lib/api";
 import { CartProvider } from "@/context/CartContext";
 import { CatalogSettingsProvider } from "@/context/CatalogSettingsContext";
 import { LanguageProvider, useLang } from "@/context/LanguageContext";
@@ -39,6 +41,8 @@ function AppRoutes() {
       <Route path="/cart" component={CartPage} />
       <Route path="/checkout" component={() => <StorefrontLayout><CheckoutPage /></StorefrontLayout>} />
       <Route path="/login" component={() => <StorefrontLayout><LoginPage /></StorefrontLayout>} />
+      {IS_STATIC_STORE && <Route path="/admin" nest component={StaticAdminNotice} />}
+      {IS_STATIC_STORE && <Route path="/login/admin" component={StaticAdminNotice} />}
       <Route path="/login/admin" component={() => <Redirect to="/admin/login" replace />} />
       <Route path="/admin" component={() => <Redirect to="/admin/dashboard" replace />} />
       <Route path="/admin/login" component={AdminLoginPage} />

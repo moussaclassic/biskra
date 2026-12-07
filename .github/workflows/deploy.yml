@@ -1,10 +1,20 @@
 name: Deploy to GitHub Pages
 
+# Static storefront: catalog data is read from artifacts/moussa-classic/public/data/*.json
+# and customers send their order manually via WhatsApp or Telegram. No server and no
+# runtime secrets are involved, so nothing secret is ever embedded in the public bundle.
+
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
   deploy:
@@ -24,36 +34,20 @@ jobs:
           cache: pnpm
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
-      - name: Require the serverless API before publishing
-        env:
-          API_BASE_URL: ${{ vars.API_BASE_URL }}
-        run: |
-          if [ -z "$API_BASE_URL" ]; then
-            echo "::error::Set the API_BASE_URL repository variable before deploying GitHub Pages."
-            exit 1
-          fi
-
-      - name: Build
+      - name: Build static storefront
         run: pnpm --filter @workspace/moussa-classic run build
         env:
-          PORT: "3000"
           BASE_PATH: "/biskra/"
           NODE_ENV: production
-          VITE_API_BASE_URL: ${{ vars.API_BASE_URL }}
-          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
-          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
-          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
-          VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
-          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
-          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
+          VITE_STATIC_STORE: "true"
 
       - name: Copy index.html to 404.html for SPA routing
         run: cp artifacts/moussa-classic/dist/public/index.html artifacts/moussa-classic/dist/public/404.html
 
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
+      - name: Publish to the gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: artifacts/moussa-classic/dist/public

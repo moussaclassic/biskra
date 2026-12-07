@@ -656,7 +656,7 @@ html.mc-scroll-collections-active .mc-header {
   width: min(470px, 72vw);
   height: 42px;
   transform: translateX(-50%);
-  background: url("/brand/moussa-classic-ornament.png") center / contain no-repeat;
+  background: url("../public/brand/moussa-classic-ornament.png") center / contain no-repeat;
   mix-blend-mode: screen;
   pointer-events: none;
 }

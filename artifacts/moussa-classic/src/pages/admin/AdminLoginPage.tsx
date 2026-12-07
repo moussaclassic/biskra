@@ -101,7 +101,7 @@ export default function AdminLoginPage() {
     <div dir={isRTL ? 'rtl' : 'ltr'} className="admin-shell min-h-[100dvh] flex flex-col items-center justify-center px-5 py-10">
       <div className="admin-login-card admin-reveal w-full max-w-[430px] p-6 sm:p-10">
         <div className="text-center mb-12">
-          <img src="/brand/moussa-classic-logo.png" alt="Moussa Classic" className="mx-auto mb-6 w-44" />
+          <img src={`${import.meta.env.BASE_URL}brand/moussa-classic-logo.png`} alt="Moussa Classic" className="mx-auto mb-6 w-44" />
           <p className="text-[9px] font-semibold tracking-[0.25em] uppercase text-warm-gray">{copy.panel}</p>
           <div className="mx-auto mt-5 h-px w-12 bg-[#a8864d]" />
         </div>

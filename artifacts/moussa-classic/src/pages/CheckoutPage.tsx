@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'wouter';
 import { useCart } from '@/context/CartContext';
-import { formatPrice, placeOrder } from '@/lib/api';
+import { formatPrice, placeOrder, IS_STATIC_STORE } from '@/lib/api';
+import { buildOrderMessage, telegramOrderUrl, whatsappOrderUrl } from '@/lib/manualOrder';
 import { useLang } from '@/context/LanguageContext';
 import { useCatalogSettings } from '@/context/CatalogSettingsContext';
 
@@ -24,6 +25,8 @@ export default function CheckoutPage() {
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [orderMessage, setOrderMessage] = useState('');
+  const [copied, setCopied] = useState(false);
   const [form, setForm] = useState({ firstName: '', lastName: '', phone: '', address: '', wilaya: '', commune: '' });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -53,6 +56,38 @@ export default function CheckoutPage() {
         items: orderItems,
         total,
       });
+      if (IS_STATIC_STORE) {
+        setOrderMessage(buildOrderMessage({
+          orderNumber: result.orderNumber,
+          firstName: form.firstName,
+          lastName: form.lastName,
+          phone: form.phone,
+          address: form.address,
+          commune: form.commune,
+          wilaya: form.wilaya,
+          items: items.map(({ product, size, color, qty }) => {
+            const colorOption = settings?.colors.find(option => option.id === color);
+            return {
+              name: product.name,
+              price: product.price,
+              size,
+              color: colorOption ? (lang === 'ar' ? colorOption.labelAr : colorOption.labelFr) : color,
+              qty,
+            };
+          }),
+          total,
+        }, {
+          header: t.orderMessageHeader,
+          orderNumber: t.orderNumber,
+          customer: t.orderMessageCustomer,
+          phone: t.phone,
+          address: t.fullAddress,
+          items: t.orderMessageItems,
+          size: t.orderSize,
+          total: t.total,
+          currency: t.priceCurrency,
+        }));
+      }
       clearCart();
       setOrderNumber(result.orderNumber);
     } catch (cause) {
@@ -61,6 +96,33 @@ export default function CheckoutPage() {
       setLoading(false);
     }
   };
+
+  const copyOrder = async () => {
+    try {
+      await navigator.clipboard.writeText(orderMessage);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  if (orderNumber && IS_STATIC_STORE && orderMessage) {
+    return (
+      <div className="pt-32 min-h-screen flex flex-col items-center justify-center px-6 pb-24 text-center">
+        <h1 className="font-serif text-4xl font-light text-warm-black mb-4">{t.sendOrderTitle}</h1>
+        <p className="text-warm-gray text-sm mb-2 max-w-md">{t.sendOrderHint}</p>
+        <p className="text-xs text-warm-gray mb-8 tracking-widest uppercase">{t.orderNumber} <span dir="ltr">{orderNumber}</span></p>
+        <pre dir="auto" className="w-full max-w-md whitespace-pre-wrap text-start text-xs leading-relaxed border border-beige p-5 mb-8 text-warm-gray" style={{ background: 'rgba(199,163,107,0.06)', fontFamily: 'inherit' }}>{orderMessage}</pre>
+        <div className="flex w-full max-w-md flex-col gap-3">
+          <a href={whatsappOrderUrl(orderMessage)} target="_blank" rel="noopener noreferrer" className="btn-primary inline-block">{t.sendViaWhatsApp}</a>
+          <a href={telegramOrderUrl(orderMessage)} target="_blank" rel="noopener noreferrer" className="inline-block border border-beige py-4 text-xs font-semibold tracking-[0.2em] text-warm-black hover:border-[#c7a36b] transition-colors">{t.sendViaTelegram}</a>
+          <button type="button" onClick={copyOrder} className="py-3 text-xs tracking-[0.2em] text-warm-gray underline underline-offset-4">{copied ? t.orderCopied : t.copyOrder}</button>
+        </div>
+        <Link href="/shop" className="mt-8 text-xs tracking-[0.2em] text-warm-gray uppercase">{t.continueShopping}</Link>
+      </div>
+    );
+  }
 
   if (orderNumber) {
     return (

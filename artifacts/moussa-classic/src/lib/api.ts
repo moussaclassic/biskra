@@ -57,6 +57,15 @@ export interface CatalogSettings {
   colors: CatalogColor[];
 }
 
+/** GitHub Pages build: catalog comes from bundled JSON files and orders are sent manually. */
+export const IS_STATIC_STORE = import.meta.env.VITE_STATIC_STORE === "true";
+
+async function staticData<T>(file: string): Promise<T> {
+  const response = await fetch(`${import.meta.env.BASE_URL}data/${file}`, { cache: "no-cache" });
+  if (!response.ok) throw new Error(`Could not load store data (${response.status}).`);
+  return response.json() as Promise<T>;
+}
+
 const configuredApiBase = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
 const API_PREFIX = configuredApiBase ? `${configuredApiBase}/api` : "/api";
 
@@ -122,15 +131,25 @@ async function uploadImage(file: File): Promise<string> {
 }
 
 export async function getProducts(category = "all"): Promise<Product[]> {
+  if (IS_STATIC_STORE) {
+    const products = await staticData<Product[]>("products.json");
+    return category === "all" ? products : products.filter(product => product.category === category);
+  }
   const query = category === "all" ? "" : `?category=${encodeURIComponent(category)}`;
   return publicRequest<Product[]>(`/products${query}`);
 }
 
 export async function getProduct(id: string): Promise<Product> {
+  if (IS_STATIC_STORE) {
+    const product = (await staticData<Product[]>("products.json")).find(item => item.id === id);
+    if (!product) throw new Error("Product not found.");
+    return product;
+  }
   return publicRequest<Product>(`/products/${encodeURIComponent(id)}`);
 }
 
 export async function getCatalogSettings(): Promise<CatalogSettings> {
+  if (IS_STATIC_STORE) return staticData<CatalogSettings>("catalog-settings.json");
   return publicRequest<CatalogSettings>("/catalog-settings");
 }
 
@@ -142,7 +161,9 @@ export async function adminSaveCatalogSettings(settings: CatalogSettings): Promi
 }
 
 export async function getSiteImages(): Promise<SiteImages> {
-  const stored = await publicRequest<Partial<SiteImages>>("/site-images");
+  const stored = IS_STATIC_STORE
+    ? await staticData<Partial<SiteImages>>("site-images.json")
+    : await publicRequest<Partial<SiteImages>>("/site-images");
   return mergeSiteImages(stored ?? DEFAULT_SITE_IMAGES);
 }
 
@@ -215,6 +236,11 @@ export async function placeOrder(orderData: {
   items: Array<{ product_id: string; name: string; price: string; size: string; color?: string; qty: number }>;
   total: number;
 }): Promise<{ orderNumber: string }> {
+  if (IS_STATIC_STORE) {
+    const stamp = Date.now().toString(36).toUpperCase();
+    const suffix = Math.random().toString(36).slice(2, 6).toUpperCase();
+    return { orderNumber: `MC-${stamp}-${suffix}` };
+  }
   const result = await publicRequest<{ orderNumber: string }>("/orders", {
     method: "POST",
     headers: { "Content-Type": "application/json" },

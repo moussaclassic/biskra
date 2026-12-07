@@ -38,7 +38,7 @@ export default function MoussaFooter() {
       <div className="mc-footer-redesign__main">
         <section className="mc-footer-redesign__brand" aria-label="Moussa Classic">
           <Link className="mc-footer-redesign__logo-link" href="/" aria-label={t.brandHome}>
-            <img src="/brand/moussa-classic-logo.png" alt="Moussa Classic" />
+            <img src={`${import.meta.env.BASE_URL}brand/moussa-classic-logo.png`} alt="Moussa Classic" />
           </Link>
           <p className="mc-footer-redesign__brand-copy">{t.consideredPieces}<br />{t.lastingImpression}</p>
           <nav className="mc-footer-redesign__nav" aria-label={t.navLabel}>
