@@ -128,11 +128,11 @@ jobs:
         run: |
           if [[ -n "$API_BASE_URL" ]]; then
             echo "Building the API-backed storefront."
-            BASE_PATH="/biskra/" NODE_ENV=production VITE_STATIC_STORE=false VITE_API_BASE_URL="$API_BASE_URL" \
+            BASE_PATH="/" NODE_ENV=production VITE_STATIC_STORE=false VITE_API_BASE_URL="$API_BASE_URL" \
               pnpm --filter @workspace/moussa-classic run build
           else
             echo "Cloudflare deployment is not ready; keeping the live static/manual storefront."
-            BASE_PATH="/biskra/" NODE_ENV=production VITE_STATIC_STORE=true \
+            BASE_PATH="/" NODE_ENV=production VITE_STATIC_STORE=true \
               pnpm --filter @workspace/moussa-classic run build
           fi
 
