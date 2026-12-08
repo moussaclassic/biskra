@@ -77,7 +77,7 @@ jobs:
           workingDirectory: artifacts/api-server
           packageManager: pnpm
           wranglerVersion: "4"
-          command: deploy --yes
+          command: deploy
           secrets: |
             FIREBASE_PROJECT_ID
             JSONBIN_MASTER_KEY
