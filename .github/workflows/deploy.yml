@@ -16,7 +16,7 @@ jobs:
   deploy-api:
     runs-on: ubuntu-latest
     outputs:
-      api_url: ${{ steps.publish.outputs['deployment-url'] }}
+      api_deployed: ${{ steps.publish.outcome == 'success' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -118,7 +118,7 @@ jobs:
 
       - name: Build storefront
         env:
-          API_BASE_URL: ${{ needs.deploy-api.outputs.api_url }}
+          API_BASE_URL: ${{ needs.deploy-api.outputs.api_deployed == 'true' && 'https://moussa-classic-api.moussaclassic.workers.dev' || '' }}
           VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
           VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
           VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
